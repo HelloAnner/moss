@@ -1,0 +1,14 @@
+# Cargo 配置
+
+[build]
+# 在 macOS 上设置目标目录
+target-dir = "target"
+
+# 启用警告
+rustflags = ["-W", "unused"]
+
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
